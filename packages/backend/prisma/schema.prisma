@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String @id @default(cuid())
+  username      String @unique
+  passwordHash  String
+  createdAt     DateTime @default(now())
+}
+
+model Student {
+  id        String   @id @default(cuid())
+  name      String
+  grade     String
+  createdAt DateTime @default(now())
+  workouts  Workout[]
+}
+
+model Workout {
+  id              String   @id @default(cuid())
+  title           String
+  description     String?
+  date            DateTime
+  durationMinutes Int
+  studentId       String
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
